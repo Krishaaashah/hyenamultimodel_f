@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyena Multimodal Captioning</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { 
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .container {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        text-align: center;
+        max-width: 600px;
+        width: 90%;
+      }
+      h1 { 
+        color: #4a4a4a; 
+        margin-bottom: 10px; 
+        font-size: 2.5em;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+      }
+      .upload-area {
+        border: 3px dashed #ddd;
+        border-radius: 15px;
+        padding: 40px 20px;
+        margin: 30px 0;
+        transition: all 0.3s ease;
+        background: #fafafa;
+      }
+      .upload-area:hover {
+        border-color: #667eea;
+        background: #f0f4ff;
+      }
+      input[type=file] { 
+        margin: 20px 0;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        background: white;
+        font-size: 16px;
+        width: 100%;
+        max-width: 300px;
+      }
+      input[type=submit] {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 25px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        margin-top: 20px;
+      }
+      input[type=submit]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+      .result-area {
+        margin-top: 40px;
+        padding: 30px;
+        background: #f8f9ff;
+        border-radius: 15px;
+        border: 1px solid #e0e5ff;
+      }
+      img { 
+        max-width: 100%; 
+        max-height: 400px;
+        border-radius: 12px; 
+        margin: 20px 0;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      }
+      .caption { 
+        font-size: 18px; 
+        font-weight: 600; 
+        color: #4a4a4a; 
+        margin-top: 20px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        border-left: 5px solid #667eea;
+        text-align: left;
+        line-height: 1.6;
+      }
+      .tech-info {
+        margin-top: 40px;
+        padding: 20px;
+        background: #f0f4ff;
+        border-radius: 10px;
+        font-size: 14px;
+        color: #666;
+      }
+      .loading {
+        display: none;
+        margin: 20px 0;
+        color: #667eea;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🦊 Hyena + BLIP Hybrid Captioner</h1>
+      <p class="subtitle">Advanced AI Image Captioning with Hyena Vision Encoder + BLIP Text Decoder</p>
+      
+      <form id="captionForm" enctype="multipart/form-data">
+        <div class="upload-area">
+          <h3>📸 Upload Your Image</h3>
+          <p>Select an image to generate an AI-powered caption</p>
+          <input type="file" id="imageInput" name="image" accept="image/*" required>
+          <br>
+          <button type="submit">🚀 Generate Caption</button>
+        </div>
+      </form>
+      
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>🧠 AI is analyzing your image...</p>
+      </div>
+      
+      <div class="result-area" id="resultArea" style="display: none;">
+        <h3>📝 Caption Result</h3>
+        <img id="resultImage" style="max-width: 100%; height: auto; border-radius: 10px; margin: 20px 0;">
+        <div class="caption">
+          <strong>Generated Caption:</strong><br>
+          "<span id="resultCaption"></span>"
+        </div>
+      </div>
+      
+      <div class="tech-info">
+        <strong>🔬 Technology:</strong> Hybrid architecture using YOUR trained Hyena ViT encoder + BLIP text decoder
+        <br><strong>📊 Hyena Model:</strong> 20-hour trained vision encoder (242M parameters) on COCO dataset
+        <br><strong>🎯 Approach:</strong> Combines your Hyena research with proven text generation quality
+      </div>
+    </div>
+    
+    <script>
+      document.getElementById('captionForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const fileInput = document.getElementById('imageInput');
+        const file = fileInput.files[0];
+        
+        if (!file) {
+          alert('Please select an image first!');
+          return;
+        }
+        
+        // Show loading
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('resultArea').style.display = 'none';
+        
+        // Create form data
+        const formData = new FormData();
+        formData.append('image', file);
+        
+        try {
+          // Send request
+          const response = await fetch('/caption', {
+            method: 'POST',
+            body: formData
+          });
+          
+          const result = await response.json();
+          
+          if (response.ok) {
+            // Show results
+            document.getElementById('resultImage').src = result.image;
+            document.getElementById('resultCaption').textContent = result.caption;
+            document.getElementById('resultArea').style.display = 'block';
+          } else {
+            alert('Error: ' + (result.error || 'Unknown error'));
+          }
+        } catch (error) {
+          alert('Error: ' + error.message);
+        } finally {
+          // Hide loading
+          document.getElementById('loading').style.display = 'none';
+        }
+      });
+    </script>
+  </body>
+</html>

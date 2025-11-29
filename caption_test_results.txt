@@ -1,0 +1,28 @@
+PREMIUM MODEL CAPTION RESULTS
+==================================================
+
+Image: data/coco/val2017\000000000139.jpg
+  T=0.3: theiraff. thatsaff a while dining with eat zoo slice and withchers American othersrant type town station block with coat spot
+  T=0.7: fire starting then chips breast toppedier progress sea flooded orange speed duringtered smoke toilet at habitat of Batter counter bad suits miniature
+  T=1.0: this same Drockspt W area for with check THE while safety two alone action grass oven against suspended giving lighting with lettuce tracks
+
+Image: data/coco/val2017\000000000285.jpg
+  T=0.3: busy H littered grooming through a with while while oven opening a with a a candles while drawn sandy holdingched pulled spot a pine
+  T=0.7: personaff th whit Canada video enclosed while hills paved pulled first block prepare with other kid showing touching while long helmeted and part
+  T=1.0: small slabocksld job covered Wii top hugging wear itself jeans W with iceET arms next jeans seated feed glass and rack enclosed
+
+Image: data/coco/val2017\000000000632.jpg
+  T=0.3: the huge carving thats models with runs while withat had next to top and gloves while sandy curtains flower sl beneath sweater ramp elephants
+  T=0.7: electronicsaff coin carefully grass while WHITE at more habitatatngbrEN watersger of clut b a panel pepper other with court
+  T=1.0: amid linedAND thenr man empty opening enclosed spr phones rides with holds polar hugging mixed at  arm to lake drawn penched
+
+Image: data/coco/val2017\000000000724.jpg
+  T=0.3: parked H yetr to fire with while with with sandy brushes toilet sandy while black gloves with button ho chocolateA Whel sized
+  T=0.7: O't carving BY side top jeans together excited system with rest se lots field with wild two serve giving faces with wheels enclosed apple
+  T=1.0: ile't seed yet citrus fire eggs pulled sandy WHITE other luggage with with IT battub wing has arms field stand shelf over city
+
+Image: data/coco/val2017\000000000776.jpg
+  T=0.3: theylift yet body a withini with electronicsock top looking a food and while enclosed weather, soup gathering piece pastry
+  T=0.7: women.aint printed eating outfit talking electronics enclosed bear horses eating andes shelf lou oven walks snow with salad bushes serve video looking
+  T=1.0: container labeled tattoo VERY phones pots holiday St coast zoo opening talking if outdoor slightly flock type pointing Wates check for marked a bid
+

@@ -1,0 +1,66 @@
+# Ignore Python cache and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+hyena_mm_venv/
+
+# Ignore datasets and data folders
+data/
+captions.json
+presentation_ready_captions.txt
+
+# Ignore model weights and checkpoints
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.npz
+
+# Ignore large output and result files
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.gif
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.flac
+*.zip
+*.tar.gz
+*.tar
+*.7z
+*.rar
+runs/
+
+# Ignore notebooks and temporary files
+*.ipynb
+*.swp
+*.bak
+*.tmp
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore Huggingface cache and deployment folders
+huggingface_space/
+
+# Ignore environment and config files
+.env
+.env.*
+
+# Ignore report and chart outputs
+*EVALUATION_REPORT.md
+*evaluation_charts.png
+*HYBRID_EVALUATION_FINAL_REPORT.md
+*hybrid_evaluation_charts.png
+*HYBRID_MODEL_EVALUATION_REPORT.md
+
+# Ignore backup and old versions
+backup_working_version/
