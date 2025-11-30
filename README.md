@@ -46,6 +46,10 @@ This repository presents a hybrid multimodal model that fuses Vision Transformer
   - Shows loading spinner, result area, and model info
   - Tech info panel: describes hybrid architecture, model size, and training
   - Designed for easy extension and professional presentation
+  - <img width="1919" height="971" alt="image" src="https://github.com/user-attachments/assets/9757cd93-95a6-4c9e-b0b8-bf27ea8a26e0" />
+  - <img width="1901" height="943" alt="image" src="https://github.com/user-attachments/assets/1fe385f6-64c3-4c36-a21d-611bf49f0df6" />
+  - <img width="1888" height="952" alt="image" src="https://github.com/user-attachments/assets/09b9d27e-0d6c-4307-bceb-685310c42414" />
+    
 
 ---
 
