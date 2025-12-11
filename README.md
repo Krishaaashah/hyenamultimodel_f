@@ -88,43 +88,6 @@ This repository presents a hybrid multimodal model that fuses Vision Transformer
 - Shows understanding of attention alternatives and hybrid integration
 - See `HYENA_HONEST_ANALYSIS.md` for full details
 
----
-
-## 🛠️ Getting Started
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Krishaaashah/hyenamultimodel_f.git
-   cd hyenamultimodel_f
-   ```
-2. **Install dependencies:**
-   ```bash
-   python -m venv hyena_mm_venv
-   .\hyena_mm_venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-3. **(Optional) Set up Git LFS for large files:**
-   ```bash
-   git lfs install
-   git lfs track "*.pth" "*.pt"
-   git add .gitattributes
-   ```
-4. **Train the model:**
-   ```bash
-   python train.py --config configs/hybrid.yaml
-   ```
-5. **Evaluate:**
-   ```bash
-   python evaluate.py --model-path path/to/model.pth --data path/to/test_data
-   ```
-6. **Run the web demo:**
-   - Gradio: `python gradio_app.py`
-   - HTML: Open `templates/index.html` in your browser
-
----
-
-## Excluded Files
-- Datasets, model weights, and large files are excluded (see `.gitignore`)
-- Place your own data in `data/` (not tracked by git)
 
 ---
 
@@ -133,15 +96,3 @@ Contributions are welcome! Please open issues or pull requests for bug fixes, ne
 
 ---
 
-## License
-Specify your license here (e.g., MIT, Apache 2.0, etc.)
-
----
-
-## Acknowledgements
-- Based on research in vision-language modeling and attention mechanisms
-- Inspired by open-source projects in the AI community
-
----
-
-> **Note:** Add screenshots or HTML demo images below this section to showcase your project visually.
